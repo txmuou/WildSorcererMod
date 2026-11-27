@@ -1,0 +1,14 @@
+{
+  "id": "WildSorcererMod",
+  "name": "米源 狂野术士Mod (Miyuan: Wild Sorcerer Mod)",
+  "author": "txmuou",
+  "description": "D&D 风格的《杀戮尖塔2》新角色 Mod：米源（Miyuan）——狂野术士，包含环位、狂野魔法浪涌、灾难、魅惑、超魔法、专注与熵变形态等机制。",
+  "version": "v0.1.0",
+  "min_game_version": "0.107.1",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [
+    {"id": "BaseLib", "min_version": "3.4.8"}
+  ],
+  "affects_gameplay": true
+}

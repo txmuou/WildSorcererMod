@@ -1,0 +1,11 @@
+{
+  "WILDSORCERERMOD-DICE_OF_FATE.title": "Dice of Fate",
+  "WILDSORCERERMOD-DICE_OF_FATE.description": "The first time you spend [gold]Spell Slots[/gold] each turn, trigger a [gold]Wild Magic Surge[/gold].",
+  "WILDSORCERERMOD-DICE_OF_FATE.flavor": "A twenty-sided crystal never promises safety—only that fate will refuse to play fair.",
+  "WILDSORCERERMOD-BIRTHRIGHT.title": "Birthright",
+  "WILDSORCERERMOD-BIRTHRIGHT.description": "At the start of each combat, gain [blue]{Charisma}[/blue] [gold]Charisma[/gold].",
+  "WILDSORCERERMOD-BIRTHRIGHT.flavor": "A gold-trimmed tricorn hat. The moment you put it on, even the Weave cannot help but stare.",
+  "WILDSORCERERMOD-FOUR_LEAF_CLOVER.title": "Four-Leaf Clover",
+  "WILDSORCERERMOD-FOUR_LEAF_CLOVER.description": "At the start of each combat, gain [blue]{Luck}[/blue] [gold]Luck[/gold].",
+  "WILDSORCERERMOD-FOUR_LEAF_CLOVER.flavor": "One leaf for hope, one for faith, one for love—and the fourth so the dice always lean your way."
+}

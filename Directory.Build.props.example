@@ -1,0 +1,9 @@
+<Project>
+    <PropertyGroup>
+        <!-- 本机《杀戮尖塔2》安装路径（请修改为你自己的安装目录） -->
+        <Sts2Path>C:/Program Files (x86)/Steam/steamapps/common/Slay the Spire 2</Sts2Path>
+
+        <!-- MegaDot / Godot 4.5.1 mono 可执行文件路径（仅在执行 dotnet publish 导出复杂场景 .pck 时需要） -->
+        <GodotPath>C:/megadot/MegaDot_v4.5.1-stable_mono_win64.exe</GodotPath>
+    </PropertyGroup>
+</Project>

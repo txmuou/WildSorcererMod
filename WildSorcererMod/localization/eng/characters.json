@@ -1,0 +1,16 @@
+{
+  "WILDSORCERERMOD-WILD_SORCERER.title": "Miyuan",
+  "WILDSORCERERMOD-WILD_SORCERER.titleObject": "Miyuan",
+  "WILDSORCERERMOD-WILD_SORCERER.description": "A Wild Magic Sorcerer fueled by raw chaos. Every spell walks the razor's edge between catastrophe and miracle.",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounObject": "her",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounSubject": "she",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounPossessive": "hers",
+  "WILDSORCERERMOD-WILD_SORCERER.possessiveAdjective": "her",
+  "WILDSORCERERMOD-WILD_SORCERER.aromaPrinciple": "wild chaos",
+  "WILDSORCERERMOD-WILD_SORCERER.banter.alive.endTurnPing": "Time to roll the dice!",
+  "WILDSORCERERMOD-WILD_SORCERER.banter.dead.endTurnPing": "The surge... fades...",
+  "WILDSORCERERMOD-WILD_SORCERER.eventDeathPrevention": "Chaos refuses to let me fall here.",
+  "WILDSORCERERMOD-WILD_SORCERER.goldMonologue": "Might buy something delightfully unstable.",
+  "WILDSORCERERMOD-WILD_SORCERER.cardsModifierTitle": "Miyuan (Wild Sorcerer) Cards",
+  "WILDSORCERERMOD-WILD_SORCERER.cardsModifierDescription": "Add Miyuan's Wild Sorcerer cards to card rewards."
+}

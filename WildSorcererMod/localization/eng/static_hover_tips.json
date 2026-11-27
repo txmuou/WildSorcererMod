@@ -1,0 +1,22 @@
+{
+  "WILDSORCERERMOD-SPELL_SLOTS.title": "Spell Slots",
+  "WILDSORCERERMOD-SPELL_SLOTS.description": "A casting resource independent of Energy, with a base cap of [blue]9[/blue]. Cards that cost Spell Slots are called [gold]Spells[/gold].\nStarts each combat at [blue]3[/blue].\nMaintaining a [gold]Concentration[/gold] spell temporarily lowers your max Spell Slots.\nAt the end of your turn, if not full, recover [blue]1[/blue] Spell Slot.",
+  "WILDSORCERERMOD-SPELL.title": "Spell",
+  "WILDSORCERERMOD-SPELL.description": "Any card that costs [gold]Spell Slots[/gold] is considered a Spell.",
+  "WILDSORCERERMOD-WILD_MAGIC_SURGE.title": "Wild Magic Surge",
+  "WILDSORCERERMOD-WILD_MAGIC_SURGE.description": "Randomly roll and trigger 1 effect from the Wild Magic Surge table (resolves after the current card and all its replays finish).",
+  "WILDSORCERERMOD-WILD.title": "Wild",
+  "WILDSORCERERMOD-WILD.description": "Wild X: After the current card (and all its replays) finishes resolving, trigger X [gold]Wild Magic Surge(s)[/gold].",
+  "WILDSORCERERMOD-SCRY.title": "Scry",
+  "WILDSORCERERMOD-SCRY.description": "Look at the top cards of your draw pile. You may discard any of them.",
+  "WILDSORCERERMOD-SCRY_PROMPT": "Scry: Choose any number of cards to discard",
+  "WILDSORCERERMOD-PICK_DISCARD_TO_HAND_PROMPT": "Choose 1 card from your discard pile to put into your hand",
+  "WILDSORCERERMOD-PICK_DISCARD_TO_TOP_PROMPT": "Choose 1 card from your discard pile to put on top of your draw pile",
+  "WILDSORCERERMOD-WISH_PROMPT": "Wish: Choose 1 card from the library to play once and Exhaust",
+  "WILDSORCERERMOD-PRISMATIC_SPRAY_TIP.title": "Random Effects",
+  "WILDSORCERERMOD-PRISMATIC_SPRAY_TIP.description": "Each hit randomly applies 1 of the following:\n• Deal [blue]6[/blue] extra damage\n• Apply [blue]1[/blue] [gold]Vulnerable[/gold]\n• Apply [blue]1[/blue] [gold]Weak[/gold]\n• Gain [blue]4[/blue] [gold]Block[/gold]\n• Refund [blue]1[/blue] Energy (half weight)\n• Apply [blue]3[/blue] [gold]Poison[/gold]\n• Draw [blue]1[/blue] card",
+  "WILDSORCERERMOD-CALAMITY.title": "Calamity",
+  "WILDSORCERERMOD-CALAMITY.description": "Calamity X: After the current card (and all its replays) finishes resolving, roll and trigger X enemy-only disaster effect(s) from the Calamity Table (still benefits from [gold]Luck[/gold] and rerolls, and counts as triggering Wild).",
+  "WILDSORCERERMOD-CHARM_MULTI_ATTACK_LABEL": "{FirstDamage}+{RestDamage}{RestRepeats:cond:>1?x{RestRepeats}|}",
+  "WILDSORCERERMOD-CHARM_MULTI_ATTACK_DESC": "This enemy intends to deal [blue]{FirstDamage}[/blue] damage (first hit reduced by [gold]Charm[/gold]), then [blue]{RestDamage}[/blue] damage [blue]{RestRepeats}[/blue] time{RestRepeats:plural:|s} ([blue]{TotalDamage}[/blue] total)."
+}

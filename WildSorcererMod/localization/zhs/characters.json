@@ -1,0 +1,16 @@
+{
+  "WILDSORCERERMOD-WILD_SORCERER.title": "米源",
+  "WILDSORCERERMOD-WILD_SORCERER.titleObject": "米源",
+  "WILDSORCERERMOD-WILD_SORCERER.description": "体内奔涌着原初混沌魔力的狂野术士。每一次施法都游走在失控与奇迹之间。",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounObject": "她",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounSubject": "她",
+  "WILDSORCERERMOD-WILD_SORCERER.pronounPossessive": "她的",
+  "WILDSORCERERMOD-WILD_SORCERER.possessiveAdjective": "她的",
+  "WILDSORCERERMOD-WILD_SORCERER.aromaPrinciple": "混沌与涌动",
+  "WILDSORCERERMOD-WILD_SORCERER.banter.alive.endTurnPing": "轮到混沌登场了！",
+  "WILDSORCERERMOD-WILD_SORCERER.banter.dead.endTurnPing": "魔力……熄灭了……",
+  "WILDSORCERERMOD-WILD_SORCERER.eventDeathPrevention": "命运的骰子还没停下。",
+  "WILDSORCERERMOD-WILD_SORCERER.goldMonologue": "说不定能换点稀奇古怪的法器。",
+  "WILDSORCERERMOD-WILD_SORCERER.cardsModifierTitle": "米源（狂野术士）卡牌",
+  "WILDSORCERERMOD-WILD_SORCERER.cardsModifierDescription": "将米源（狂野术士）的卡牌加入卡牌奖励池。"
+}

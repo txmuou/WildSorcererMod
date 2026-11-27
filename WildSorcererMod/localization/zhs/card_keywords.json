@@ -1,0 +1,4 @@
+{
+  "WILDSORCERERMOD-CONCENTRATION.title": "专注",
+  "WILDSORCERERMOD-CONCENTRATION.description": "施放时使你的[gold]环位[/gold]上限减少等同于所消耗环位的数值，持续 [blue]3[/blue] 个回合，并获得 [blue]1[/blue] 层[gold]专注护盾[/gold]。\n同时只能维持一个[gold]专注[/gold]法术；施放新的[gold]专注[/gold]法术会取代上一个。\n受到敌方伤害时消耗 [blue]1[/blue] 层[gold]专注护盾[/gold]；若无[gold]专注护盾[/gold]，则自动失去[gold]专注[/gold]。\n失去[gold]专注[/gold]时，其效果与[gold]专注护盾[/gold]一并消失，并返还占用的环位上限。"
+}

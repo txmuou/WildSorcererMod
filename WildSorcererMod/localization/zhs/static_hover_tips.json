@@ -1,0 +1,22 @@
+{
+  "WILDSORCERERMOD-SPELL_SLOTS.title": "环位",
+  "WILDSORCERERMOD-SPELL_SLOTS.description": "独立于能量的施法资源，基础上限为 [blue]9[/blue] 点；所有消耗环位的卡牌称为[gold]法术[/gold]。\n进入战斗时默认为 [blue]3[/blue] 点。\n维持[gold]专注[/gold]法术会暂时减少环位上限。\n回合结束时，若环位未满，自动回复 [blue]1[/blue] 点。",
+  "WILDSORCERERMOD-SPELL.title": "法术",
+  "WILDSORCERERMOD-SPELL.description": "所有消耗[gold]环位[/gold]的卡牌均视为法术。",
+  "WILDSORCERERMOD-WILD_MAGIC_SURGE.title": "狂野魔法浪涌",
+  "WILDSORCERERMOD-WILD_MAGIC_SURGE.description": "从狂野魔法浪涌表中随机抽取 1 个效果并触发（会在当前卡牌及其重放完全结算完毕后弹出）。",
+  "WILDSORCERERMOD-WILD.title": "狂野",
+  "WILDSORCERERMOD-WILD.description": "狂野 X：在当前卡牌（含全部重放）结算完毕后，触发 X 次[gold]狂野魔法浪涌[/gold]。",
+  "WILDSORCERERMOD-SCRY.title": "预见",
+  "WILDSORCERERMOD-SCRY.description": "查看抽牌堆顶部的若干张牌，你可以丢弃其中的任意张，其余留在抽牌堆顶部。",
+  "WILDSORCERERMOD-SCRY_PROMPT": "预见：选择任意张牌丢弃（其余留在抽牌堆顶部）",
+  "WILDSORCERERMOD-PICK_DISCARD_TO_HAND_PROMPT": "选择弃牌堆中的 1 张牌放入手牌",
+  "WILDSORCERERMOD-PICK_DISCARD_TO_TOP_PROMPT": "选择弃牌堆中的 1 张牌放到抽牌堆顶部",
+  "WILDSORCERERMOD-WISH_PROMPT": "祈愿术：从卡牌库中选择 1 张牌打出 1 次并消耗",
+  "WILDSORCERERMOD-PRISMATIC_SPRAY_TIP.title": "随机效果",
+  "WILDSORCERERMOD-PRISMATIC_SPRAY_TIP.description": "每次伤害随机附带以下 1 项：\n• 额外造成 [blue]6[/blue] 点伤害\n• 给予 [blue]1[/blue] 层[gold]易伤[/gold]\n• 给予 [blue]1[/blue] 层[gold]虚弱[/gold]\n• 获得 [blue]4[/blue] 点[gold]格挡[/gold]\n• 返还 [blue]1[/blue] 点能量（权重减半）\n• 给予 [blue]3[/blue] 层[gold]中毒[/gold]\n• 抽 [blue]1[/blue] 张牌",
+  "WILDSORCERERMOD-CALAMITY.title": "灾难",
+  "WILDSORCERERMOD-CALAMITY.description": "灾难 X：在当前卡牌（含全部重放）结算完毕后，从「灾难表」中随机抽取并触发 X 个仅对敌方生效的灾厄效果（仍受[gold]幸运[/gold]与重掷次数影响，并正常触发狂野联动）。",
+  "WILDSORCERERMOD-CHARM_MULTI_ATTACK_LABEL": "{FirstDamage}+{RestDamage}{RestRepeats:cond:>1?x{RestRepeats}|}",
+  "WILDSORCERERMOD-CHARM_MULTI_ATTACK_DESC": "该敌人打算对你造成 [blue]{FirstDamage}[/blue] 点伤害（首击已受[gold]魅惑[/gold]减伤），随后再造成 [blue]{RestDamage}[/blue] 点伤害 [blue]{RestRepeats}[/blue] 次（共 [blue]{TotalDamage}[/blue] 点）。"
+}

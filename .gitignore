@@ -1,0 +1,27 @@
+.godot/
+.idea/
+.vs/
+bin/
+obj/
+dist/
+*.user
+*.suo
+*.pck
+*.zip
+
+# 本机路径配置（克隆后请复制 Directory.Build.props.example 并重命名为 Directory.Build.props）
+Directory.Build.props
+
+# Office 临时锁文件
+~$*.xlsx
+
+# 根目录参考图与早期草稿表
+正面.png
+侧面.png
+脸特写.png
+画风.jpg
+术士.xlsx
+
+# 不开源的设计表与本地增量快照
+狂野术士卡牌设计表.xlsx
+tools/.design_table_snapshot.json

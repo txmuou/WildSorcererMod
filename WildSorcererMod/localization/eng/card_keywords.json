@@ -1,0 +1,4 @@
+{
+  "WILDSORCERERMOD-CONCENTRATION.title": "Concentration",
+  "WILDSORCERERMOD-CONCENTRATION.description": "Reduces your max [gold]Spell Slots[/gold] by the Spell Slots spent, lasts [blue]3[/blue] turns, and grants [blue]1[/blue] [gold]Concentration Shield[/gold].\nOnly one [gold]Concentration[/gold] spell may be active at a time; casting another replaces the previous one.\nTaking enemy damage removes [blue]1[/blue] [gold]Concentration Shield[/gold]; without it, [gold]Concentration[/gold] ends.\nWhen [gold]Concentration[/gold] ends, its effect and [gold]Concentration Shield[/gold] disappear and reserved max Spell Slots are restored."
+}
