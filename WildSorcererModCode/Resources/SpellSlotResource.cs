@@ -29,6 +29,7 @@ public sealed class SpellSlotResource : BasicCustomResource
     public const int TurnEndRecovery = 1;
 
     private int _reservedSlots;
+    private int _bonusMaxSlots;
     private bool _isReservingMaxSlots;
 
     /// <summary>
@@ -101,9 +102,9 @@ public sealed class SpellSlotResource : BasicCustomResource
     public int ReservedSlots => _reservedSlots;
 
     /// <summary>
-    /// 当前实际环位上限 = 基础上限(9) - 专注占用的环位上限。
+    /// 当前实际环位上限 = 基础上限(9) + 额外上限 - 专注占用的环位上限。
     /// </summary>
-    public int EffectiveMaxSlots => Math.Max(0, BaseMaxSlots - _reservedSlots);
+    public int EffectiveMaxSlots => Math.Max(0, BaseMaxSlots + _bonusMaxSlots - _reservedSlots);
 
     public override string TexturePath => "charui/spell_slot.png".ImagePath();
     public override string? IconPath => TexturePath;
@@ -119,6 +120,7 @@ public sealed class SpellSlotResource : BasicCustomResource
     {
         base.PrepForCombat<T>(playerCombatState);
         _reservedSlots = 0;
+        _bonusMaxSlots = 0;
         _isReservingMaxSlots = true;
         try
         {
@@ -163,6 +165,17 @@ public sealed class SpellSlotResource : BasicCustomResource
         if (amount <= 0) return;
 
         _reservedSlots = Math.Max(0, _reservedSlots - amount);
+        MaxSlotsChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// 增加本场战斗的额外环位上限。
+    /// </summary>
+    public void AddBonusMaxSlots(int amount)
+    {
+        if (amount <= 0) return;
+
+        _bonusMaxSlots += amount;
         MaxSlotsChanged?.Invoke();
     }
 

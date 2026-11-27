@@ -1,3 +1,4 @@
+using System.Reflection;
 using BaseLib.Abstracts;
 using Godot;
 using HarmonyLib;
@@ -15,6 +16,8 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.ValueProps;
 using WildSorcererMod.WildSorcererModCode.Powers;
 using WildSorcererMod.WildSorcererModCode.Resources;
@@ -24,7 +27,7 @@ namespace WildSorcererMod.WildSorcererModCode.Mechanics;
 /// <summary>
 /// 狂野魔法浪涌（Wild Magic Surge）核心触发器与加权随机效果表。
 /// </summary>
-public static class WildMagicSurge
+public static partial class WildMagicSurge
 {
     public sealed record SurgeEntry(
         string Id,
@@ -107,462 +110,16 @@ public static class WildMagicSurge
     }
 
     /// <summary>
-    /// 狂野魔法浪涌加权随机表（与设计表「狂野魔法浪涌表」完全同步，共 36 项）。
+    /// 狂野魔法浪涌加权随机表（与设计表「狂野魔法浪涌表」完全同步，共 96 项：53 正面 / 20 负面 / 9 中立 / 14 整活）。
     /// </summary>
-    public static IReadOnlyList<SurgeEntry> SurgeTable { get; } =
+    private static IReadOnlyList<SurgeEntry>? _surgeTable;
+
+    public static IReadOnlyList<SurgeEntry> SurgeTable => _surgeTable ??=
     [
-        new(
-            "ARCANE_SURGE",
-            "奥术涌动：获得 1 点能量",
-            "Arcane Surge: Gain 1 Energy",
-            1.0f,
-            async (_, _, player, _) =>
-            {
-                await PlayerCmd.GainEnergy(1m, player);
-            }),
-        new(
-            "WILD_FIREBALL",
-            "狂野火球：对所有敌人造成 10 点伤害，自身受到 3 点伤害",
-            "Wild Fireball: Deal 10 damage to ALL enemies and 3 to yourself",
-            0.8f,
-            async (ctx, combat, player, _) =>
-            {
-                await CreatureCmd.Damage(ctx, combat.HittableEnemies, 10m, ValueProp.Unpowered, player.Creature);
-                await CreatureCmd.Damage(ctx, player.Creature, 3m, ValueProp.Unpowered, player.Creature);
-            }),
-        new(
-            "MAGE_BARRIER",
-            "魔力护盾：获得 5 点格挡",
-            "Mage Barrier: Gain 5 Block",
-            1.0f,
-            async (_, _, player, _) =>
-            {
-                await CreatureCmd.GainBlock(player.Creature, 5m, ValueProp.Unpowered, null);
-            }),
-        new(
-            "WEAVE_ECHO",
-            "魔网回响：回复 1 点环位",
-            "Weave Echo: Recover 1 Spell Slot",
-            1.0f,
-            (_, _, player, _) =>
-            {
-                if (CustomResources<SpellSlotResource>.TryGet(player.PlayerCombatState, out var slots)
-                    && slots.Amount < slots.EffectiveMaxSlots)
-                {
-                    slots.ModifyAmount(1);
-                }
-                return Task.CompletedTask;
-            }),
-        new(
-            "HEX_OF_FRAILTY",
-            "脆弱诅咒：给予随机敌人 1 层易伤",
-            "Hex of Frailty: Apply 1 Vulnerable to a random enemy",
-            1.0f,
-            async (ctx, combat, player, source) =>
-            {
-                var target = PickRandomEnemy(combat, player);
-                if (target != null)
-                {
-                    await PowerCmd.Apply<VulnerablePower>(ctx, target, 1m, player.Creature, source as CardModel);
-                }
-            }),
-        new(
-            "FOG_OF_WEAKNESS",
-            "衰弱迷雾：给予随机敌人 1 层虚弱",
-            "Fog of Weakness: Apply 1 Weak to a random enemy",
-            1.0f,
-            async (ctx, combat, player, source) =>
-            {
-                var target = PickRandomEnemy(combat, player);
-                if (target != null)
-                {
-                    await PowerCmd.Apply<WeakPower>(ctx, target, 1m, player.Creature, source as CardModel);
-                }
-            }),
-        new(
-            "MAGIC_OVERLOAD",
-            "魔力激荡：获得 1 点力量",
-            "Magic Overload: Gain 1 Strength",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<StrengthPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "HASTE",
-            "时空加速：获得 1 点敏捷",
-            "Time Surge: Gain 1 Dexterity",
-            0.8f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<DexterityPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "MANA_BACKLASH",
-            "魔力反噬：受到 3 点伤害，获得 2 点能量",
-            "Mana Backlash: Take 3 damage and gain 2 Energy",
-            1.0f,
-            async (ctx, _, player, _) =>
-            {
-                await CreatureCmd.Damage(ctx, player.Creature, 3m, ValueProp.Unpowered, player.Creature);
-                await PlayerCmd.GainEnergy(2m, player);
-            }),
-        new(
-            "EXTRA_TURN",
-            "时间静止：获得额外一回合",
-            "Time Stop: Take an extra turn",
-            0.1f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<WildSorcererMod.WildSorcererModCode.Powers.ExtraTurnPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "SQUAWK",
-            "咔咔！：你觉得自己有开腔的欲望",
-            "Caw Caw!: You feel an overwhelming urge to squawk.",
-            1.0f,
-            (_, _, _, _) =>
-            {
-                SfxCmd.Play("event:/sfx/enemy/enemy_attacks/cultists/cultists_buff_calcified");
-                return Task.CompletedTask;
-            }),
-        new(
-            "ENLIGHTENMENT",
-            "开悟：在这个回合，你当前手牌中所有牌的耗能降低至 1",
-            "Enlightenment: Reduce the cost of all cards in your hand to 1 this turn",
-            1.0f,
-            (_, _, player, _) =>
-            {
-                var hand = player.PlayerCombatState?.Hand.Cards;
-                if (hand != null)
-                {
-                    foreach (var card in hand)
-                    {
-                        if (!card.EnergyCost.CostsX && card.EnergyCost.GetResolved() > 1)
-                        {
-                            card.EnergyCost.SetThisTurn(1, true);
-                        }
-                    }
-                }
-                return Task.CompletedTask;
-            }),
-        new(
-            "JUMP",
-            "跳跃：抽 1 张牌",
-            "Jump: Draw 1 card",
-            1.0f,
-            async (ctx, _, player, _) =>
-            {
-                await CardPileCmd.Draw(ctx, 1m, player);
-            }),
-        new(
-            "PURIFY",
-            "净化：选择并消耗 1 张手牌",
-            "Purify: Choose and Exhaust 1 card in your hand",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                var hand = player.PlayerCombatState?.Hand.Cards;
-                if (hand == null || hand.Count == 0) return;
-
-                var prefs = new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 1);
-                var selected = await CardSelectCmd.FromHand(ctx, player, prefs, null, source ?? player.Character);
-                foreach (var card in selected)
-                {
-                    await CardCmd.Exhaust(ctx, card);
-                }
-            }),
-        new(
-            "TACTICS",
-            "战术：选择并丢弃 1 张手牌",
-            "Tactics: Choose and Discard 1 card in your hand",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                var hand = player.PlayerCombatState?.Hand.Cards;
-                if (hand == null || hand.Count == 0) return;
-
-                var prefs = new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, 1);
-                var selected = await CardSelectCmd.FromHandForDiscard(ctx, player, prefs, null, source ?? player.Character);
-                foreach (var card in selected)
-                {
-                    await CardCmd.Discard(ctx, card);
-                }
-            }),
-        new(
-            "ENHANCE",
-            "强化：选择并升级 1 张手牌",
-            "Enhance: Choose and Upgrade 1 card in your hand",
-            1.0f,
-            async (ctx, combat, player, source) =>
-            {
-                if (!IsCombatActiveForSurge(player, combat)) return;
-
-                var hand = player.PlayerCombatState?.Hand.Cards;
-                if (hand == null || !hand.Any(c => c.IsUpgradable)) return;
-
-                var selected = await CardSelectCmd.FromHandForUpgrade(ctx, player, source ?? player.Character);
-                if (selected != null
-                    && IsCombatActiveForSurge(player, combat)
-                    && selected.Pile?.Type == PileType.Hand
-                    && selected.IsUpgradable)
-                {
-                    CardCmd.Upgrade(selected);
-                }
-            }),
-        new(
-            "BACKSTAB",
-            "背刺：对 1 个随机敌人造成 10 点伤害",
-            "Backstab: Deal 10 damage to a random enemy",
-            1.0f,
-            async (ctx, combat, player, _) =>
-            {
-                var target = PickRandomEnemy(combat, player);
-                if (target != null)
-                {
-                    await CreatureCmd.Damage(ctx, target, 10m, ValueProp.Unpowered, player.Creature);
-                }
-            }),
-        new(
-            "STORE",
-            "储存：本回合保留你的手牌",
-            "Store: Retain your hand this turn",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<RetainHandPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "MADNESS",
-            "疯狂：使 1 张随机手牌在本场战斗中耗能变为 0",
-            "Madness: Reduce the cost of a random card in your hand to 0 this combat",
-            0.5f,
-            (_, _, player, _) =>
-            {
-                var hand = player.PlayerCombatState?.Hand.Cards;
-                if (hand == null || hand.Count == 0) return Task.CompletedTask;
-
-                var candidates = hand.Where(c => !c.EnergyCost.CostsX && c.EnergyCost.GetResolved() > 0).ToList();
-                if (candidates.Count == 0)
-                {
-                    candidates = hand.Where(c => !c.EnergyCost.CostsX).ToList();
-                }
-                if (candidates.Count == 0) return Task.CompletedTask;
-
-                var chosen = candidates[player.RunState.Rng.CombatCardGeneration.NextInt(candidates.Count)];
-                chosen.EnergyCost.SetThisCombat(0);
-                return Task.CompletedTask;
-            }),
-        new(
-            "DOUBT",
-            "疑惑：你获得 1 层虚弱",
-            "Doubt: Gain 1 Weak",
-            0.8f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<WeakPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "INJURED",
-            "受伤：你获得 1 层易伤",
-            "Injured: Gain 1 Vulnerable",
-            0.2f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<VulnerablePower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "SHAME",
-            "羞耻：你获得 1 层脆弱",
-            "Shame: Gain 1 Frail",
-            0.8f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<FrailPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "REGRET",
-            "悔恨：在你的回合结束时，每有一张手牌就失去 1 点生命",
-            "Regret: At the end of your turn, lose 1 HP for each card in your hand",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<RegretSurgePower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "PAIN",
-            "疼痛：这个回合，你每打出一张牌，失去 1 点生命",
-            "Pain: Whenever you play a card this turn, lose 1 HP",
-            0.5f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<PainSurgePower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "HALLUCINATION",
-            "幻觉：本回合下一张牌耗能增加 1",
-            "Hallucination: The next card you play this turn costs 1 more Energy",
-            0.5f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<HallucinationPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "FATIGUE",
-            "疲惫：这回合你无法再抽牌",
-            "Fatigue: You cannot draw any more cards this turn",
-            0.5f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<NoDrawPower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "RAMPAGE",
-            "暴走：抽牌直到抽到一张非攻击牌，如果抽到了攻击牌则自动打出。",
-            "Rampage: Draw cards until you draw a non-Attack card. Auto-play each Attack drawn.",
-            0.2f,
-            async (ctx, combat, player, _) =>
-            {
-                const int maxDraws = 50;
-                for (var i = 0; i < maxDraws; i++)
-                {
-                    if (combat.HittableEnemies.Count == 0) break;
-
-                    var drawn = await CardPileCmd.Draw(ctx, player);
-                    if (drawn == null) break;
-
-                    if (drawn.Type != CardType.Attack)
-                    {
-                        break;
-                    }
-
-                    Creature? target = null;
-                    if (drawn.TargetType == TargetType.AnyEnemy)
-                    {
-                        target = PickRandomEnemy(combat, player);
-                        if (target == null) break;
-                    }
-
-                    await CardCmd.AutoPlay(ctx, drawn, target);
-                }
-            }),
-        new(
-            "GREASY",
-            "油腻：在弃牌堆加入 1 张粘液",
-            "Greasy: Add 1 Slimed to your discard pile",
-            1.0f,
-            async (_, combat, player, _) =>
-            {
-                var slimed = combat.CreateCard<Slimed>(player);
-                await CardPileCmd.AddGeneratedCardToCombat(slimed, PileType.Discard, player);
-            }),
-        new(
-            "CURSED",
-            "诅咒：在手牌中加入 1 张随机诅咒",
-            "Cursed: Add a random Curse to your hand for this combat",
-            0.2f,
-            async (_, combat, player, _) =>
-            {
-                var cursePool = ModelDb.CardPool<CurseCardPool>();
-                var canonical = PickRandomFromPool(
-                    cursePool,
-                    player,
-                    c => c.Id.Entry != "ASCENDERS_BANE" && c.Id.Entry != "CURSE_OF_THE_BELL");
-                if (canonical == null) return;
-
-                var card = combat.CreateCard(canonical, player);
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);
-            }),
-        new(
-            "MALICE",
-            "恶意：在抽牌堆中加入 1 张随机状态卡",
-            "Malice: Shuffle a random Status card into your draw pile",
-            0.5f,
-            async (_, combat, player, _) =>
-            {
-                var statusPool = ModelDb.CardPool<StatusCardPool>();
-                var canonical = PickRandomFromPool(statusPool, player);
-                if (canonical == null) return;
-
-                var card = combat.CreateCard(canonical, player);
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, player, CardPilePosition.Random);
-            }),
-        new(
-            "CLUMSY",
-            "笨拙：下回合少抽 1 张牌",
-            "Clumsy: Draw 1 fewer card next turn",
-            1.0f,
-            async (ctx, _, player, source) =>
-            {
-                await PowerCmd.Apply<ClumsySurgePower>(ctx, player.Creature, 1m, player.Creature, source as CardModel);
-            }),
-        new(
-            "SLOW",
-            "缓慢：使 1 个随机敌人获得缓慢",
-            "Slow: Apply Slow to a random enemy",
-            0.8f,
-            async (ctx, combat, player, source) =>
-            {
-                var target = PickRandomEnemy(combat, player);
-                if (target != null)
-                {
-                    await PowerCmd.Apply<SlowPower>(ctx, target, 1m, player.Creature, source as CardModel);
-                }
-            }),
-        new(
-            "FLASH_OF_INSIGHT",
-            "灵光一闪：将一张其他角色的随机技能卡加入手牌，这张牌在本回合可以免费打出",
-            "Flash of Insight: Add a random Skill from another character to your hand. It is free to play this turn.",
-            1.0f,
-            async (_, combat, player, _) =>
-            {
-                var canonical = PickRandomFromOtherCharacters(player, CardType.Skill);
-                if (canonical == null) return;
-
-                var card = combat.CreateCard(canonical, player);
-                card.SetToFreeThisTurn();
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);
-            }),
-        new(
-            "STROKE_OF_GENIUS",
-            "灵机一动：将一张其他角色的随机攻击卡加入手牌，这张牌在本回合可以免费打出",
-            "Stroke of Genius: Add a random Attack from another character to your hand. It is free to play this turn.",
-            1.0f,
-            async (_, combat, player, _) =>
-            {
-                var canonical = PickRandomFromOtherCharacters(player, CardType.Attack);
-                if (canonical == null) return;
-
-                var card = combat.CreateCard(canonical, player);
-                card.SetToFreeThisTurn();
-                await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player);
-            }),
-        new(
-            "EXCAVATE",
-            "挖掘：随机获得一个只在本场战斗生效的遗物",
-            "Excavate: Gain a random relic for this combat only",
-            0.2f,
-            async (_, _, player, _) =>
-            {
-                await CombatTemporaryRelics.ExcavateAsync(player);
-            }),
-        new(
-            "SCRAWL",
-            "潦草急就：抽牌直到手牌上限",
-            "Scrawl: Draw cards until your hand is full",
-            0.5f,
-            async (ctx, _, player, _) =>
-            {
-                _scrawlTriggeredThisTurn = true;
-                var hand = player.PlayerCombatState?.Hand;
-                if (hand == null) return;
-
-                var toDraw = CardPile.MaxCardsInHand - hand.Cards.Count;
-                if (toDraw > 0)
-                {
-                    await CardPileCmd.Draw(ctx, toDraw, player);
-                }
-            })
+        ..PositiveSurges,
+        ..NegativeSurges,
+        ..NeutralSurges,
+        ..FunSurges
     ];
 
     /// <summary>
@@ -832,8 +389,273 @@ public static class WildMagicSurge
         {
             return false;
         }
+        // 「混沌换牌」在无法抽牌时排除
+        if (entry.Id == "CHAOS_EXCHANGE" && player.Creature.HasPower<NoDrawPower>())
+        {
+            return false;
+        }
 
         return true;
+    }
+
+    private const string GagLaughAudioFileName = "奶龙捧腹大笑.wav";
+    private static AudioStreamWav? _cachedGagLaughStream;
+    private static AudioStreamPlayer? _activeOneShotLaughPlayer;
+    private static readonly HashSet<CanvasItem> _combatTintedVisuals = [];
+
+    internal static void ShowSpeechBubble(
+        Creature? speaker,
+        string textZhs,
+        string textEng,
+        VfxColor color = VfxColor.White,
+        double duration = 3.6)
+    {
+        try
+        {
+            if (speaker == null) return;
+            var container = NCombatRoom.Instance?.CombatVfxContainer;
+            if (container == null || !GodotObject.IsInstanceValid(container)) return;
+
+            var isZhs = LocManager.Instance.Language is "zhs" or "zht";
+            var text = isZhs ? textZhs : textEng;
+            var vfx = NSpeechBubbleVfx.Create(text, speaker, duration, color);
+            if (vfx != null)
+            {
+                container.AddChild(vfx);
+            }
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] ShowSpeechBubble failed: {ex.Message}");
+        }
+    }
+
+    internal static void ApplyCombatSkinTint(Creature? target, Color tintColor)
+    {
+        try
+        {
+            if (target == null) return;
+            var node = NCombatRoom.Instance?.GetCreatureNode(target);
+            if (node == null || !GodotObject.IsInstanceValid(node)) return;
+
+            CanvasItem visual = (CanvasItem?)node.Visuals ?? node;
+            if (!GodotObject.IsInstanceValid(visual)) return;
+
+            _combatTintedVisuals.Add(visual);
+            var tween = visual.CreateTween();
+            tween.TweenProperty(visual, "modulate", tintColor, 0.25);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] ApplyCombatSkinTint failed: {ex.Message}");
+        }
+    }
+
+    internal static void PlayGagTint(Creature? target, Color tintColor, double holdSeconds = 3.2)
+    {
+        try
+        {
+            if (target == null) return;
+            var node = NCombatRoom.Instance?.GetCreatureNode(target);
+            if (node == null || !GodotObject.IsInstanceValid(node)) return;
+
+            var tween = node.CreateTween();
+            tween.TweenProperty(node, "modulate", tintColor, 0.25);
+            tween.TweenInterval(holdSeconds);
+            tween.TweenProperty(node, "modulate", Colors.White, 0.45);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] PlayGagTint failed: {ex.Message}");
+        }
+    }
+
+    internal static void PlayGagScale(Creature? target, float scaleFactor, double holdSeconds = 3.4)
+    {
+        try
+        {
+            if (target == null) return;
+            var node = NCombatRoom.Instance?.GetCreatureNode(target);
+            if (node == null || !GodotObject.IsInstanceValid(node)) return;
+
+            Vector2 origScale;
+            if (node.HasMeta("ws_orig_scale"))
+            {
+                origScale = node.GetMeta("ws_orig_scale").AsVector2();
+            }
+            else
+            {
+                origScale = node.Scale;
+                node.SetMeta("ws_orig_scale", origScale);
+            }
+
+            var tween = node.CreateTween();
+            tween.TweenProperty(node, "scale", origScale * scaleFactor, 0.28);
+            tween.TweenInterval(holdSeconds);
+            tween.TweenProperty(node, "scale", origScale, 0.4);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] PlayGagScale failed: {ex.Message}");
+        }
+    }
+
+    internal static void PlayGagSpin(Creature? target, float degrees = 360f, double duration = 1.6)
+    {
+        try
+        {
+            if (target == null) return;
+            var node = NCombatRoom.Instance?.GetCreatureNode(target);
+            if (node == null || !GodotObject.IsInstanceValid(node)) return;
+
+            float origRot;
+            if (node.HasMeta("ws_orig_rot"))
+            {
+                origRot = (float)node.GetMeta("ws_orig_rot").AsDouble();
+            }
+            else
+            {
+                origRot = node.RotationDegrees;
+                node.SetMeta("ws_orig_rot", origRot);
+            }
+
+            var tween = node.CreateTween();
+            tween.TweenProperty(node, "rotation_degrees", origRot + degrees, duration);
+            tween.TweenProperty(node, "rotation_degrees", origRot, 0.0);
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] PlayGagSpin failed: {ex.Message}");
+        }
+    }
+
+    internal static void PlayGagRainbow(IEnumerable<Creature> targets, double totalSeconds = 3.0)
+    {
+        try
+        {
+            Color[] colors = [Colors.Cyan, Colors.Magenta, Colors.Yellow, Colors.Lime, Colors.Orange];
+            var stepDuration = Math.Max(0.05, totalSeconds / colors.Length);
+
+            foreach (var target in targets)
+            {
+                var node = NCombatRoom.Instance?.GetCreatureNode(target);
+                if (node == null || !GodotObject.IsInstanceValid(node)) continue;
+
+                var tween = node.CreateTween();
+                foreach (var color in colors)
+                {
+                    tween.TweenProperty(node, "modulate", color, stepDuration);
+                }
+                tween.TweenProperty(node, "modulate", Colors.White, 0.25);
+            }
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] PlayGagRainbow failed: {ex.Message}");
+        }
+    }
+
+    internal static void PlayOneShotLaughSfx()
+    {
+        try
+        {
+            if (_activeOneShotLaughPlayer != null && GodotObject.IsInstanceValid(_activeOneShotLaughPlayer))
+            {
+                _activeOneShotLaughPlayer.Stop();
+                _activeOneShotLaughPlayer.QueueFree();
+                _activeOneShotLaughPlayer = null;
+            }
+
+            var stream = LoadOneShotLaughAudioStream();
+            var parent = (Node?)NCombatRoom.Instance ?? (Engine.GetMainLoop() as SceneTree)?.Root;
+            if (stream == null || parent == null || !GodotObject.IsInstanceValid(parent))
+            {
+                SfxCmd.Play("event:/sfx/enemy/enemy_attacks/cultists/cultists_buff_calcified");
+                return;
+            }
+
+            var player = new AudioStreamPlayer
+            {
+                Stream = stream,
+                Bus = AudioServer.GetBusIndex("SFX") >= 0 ? "SFX" : "Master",
+                VolumeDb = -8f
+            };
+            _activeOneShotLaughPlayer = player;
+            player.Finished += () =>
+            {
+                if (_activeOneShotLaughPlayer == player)
+                {
+                    _activeOneShotLaughPlayer = null;
+                }
+                if (GodotObject.IsInstanceValid(player))
+                {
+                    player.QueueFree();
+                }
+            };
+            parent.AddChild(player);
+            player.Play();
+
+            var safetySeconds = Math.Max(15.0, stream.GetLength() + 2.0);
+            var timer = player.GetTree()?.CreateTimer(safetySeconds);
+            if (timer != null)
+            {
+                timer.Timeout += () =>
+                {
+                    if (_activeOneShotLaughPlayer == player)
+                    {
+                        _activeOneShotLaughPlayer = null;
+                    }
+                    if (GodotObject.IsInstanceValid(player))
+                    {
+                        player.QueueFree();
+                    }
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] PlayOneShotLaughSfx failed: {ex.Message}");
+            try
+            {
+                SfxCmd.Play("event:/sfx/enemy/enemy_attacks/cultists/cultists_buff_calcified");
+            }
+            catch
+            {
+                // 忽略回退音效失败
+            }
+        }
+    }
+
+    private static AudioStreamWav? LoadOneShotLaughAudioStream()
+    {
+        if (_cachedGagLaughStream != null) return _cachedGagLaughStream;
+
+        var modDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+        string[] candidates =
+        [
+            Path.Combine(modDir, GagLaughAudioFileName),
+            Path.Combine(AppContext.BaseDirectory, "mods", "WildSorcererMod", GagLaughAudioFileName),
+            Path.Combine(@"E:\Antigravity\WildSorcererMod", GagLaughAudioFileName)
+        ];
+
+        var filePath = candidates.FirstOrDefault(File.Exists);
+        if (filePath == null)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] Audio file not found: {GagLaughAudioFileName}");
+            return null;
+        }
+
+        var bytes = File.ReadAllBytes(filePath);
+        var wav = AudioStreamWav.LoadFromBuffer(bytes);
+        if (wav == null)
+        {
+            MainFile.Logger.Warn($"[WildMagicSurge] Failed to decode WAV: {filePath}");
+            return null;
+        }
+
+        wav.LoopMode = AudioStreamWav.LoopModeEnum.Disabled;
+        _cachedGagLaughStream = wav;
+        return wav;
     }
 
     public static SurgeEntry RollRandomEntry(Player player)
@@ -916,6 +738,25 @@ public static class WildMagicSurge
         SurgesTriggeredThisTurn = 0;
         _scrawlTriggeredThisTurn = false;
         CombatTemporaryRelics.CleanupSyncFallback();
+
+        foreach (var visual in _combatTintedVisuals)
+        {
+            if (GodotObject.IsInstanceValid(visual))
+            {
+                visual.Modulate = Colors.White;
+            }
+        }
+        _combatTintedVisuals.Clear();
+
+        if (_activeOneShotLaughPlayer != null)
+        {
+            if (GodotObject.IsInstanceValid(_activeOneShotLaughPlayer))
+            {
+                _activeOneShotLaughPlayer.Stop();
+                _activeOneShotLaughPlayer.QueueFree();
+            }
+            _activeOneShotLaughPlayer = null;
+        }
     }
 
     internal static void EnterCardSeries()
