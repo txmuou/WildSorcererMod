@@ -98,7 +98,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "EXTRA_TURN",
-            "时间静止：获得额外一回合",
+            "时间静止：获得 1 个额外回合",
             "Time Stop: Take an extra turn",
             0.1f,
             async (ctx, _, player, source) =>
@@ -107,7 +107,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "ENLIGHTENMENT",
-            "开悟：在这个回合，你当前手牌中所有牌的耗能降低至 1",
+            "开悟：本回合手牌中所有牌的耗能降低至 1",
             "Enlightenment: Reduce the cost of all cards in your hand to 1 this turn",
             1.0f,
             (_, _, player, _) =>
@@ -157,7 +157,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "BACKSTAB",
-            "背刺：对 1 个随机敌人造成 10 点伤害",
+            "背刺：对随机敌人造成 10 点伤害",
             "Backstab: Deal 10 damage to a random enemy",
             1.0f,
             async (ctx, combat, player, _) =>
@@ -200,7 +200,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "SLOW",
-            "缓慢：使 1 个随机敌人获得缓慢",
+            "缓慢：给予随机敌人缓慢",
             "Slow: Apply Slow to a random enemy",
             0.2f,
             async (ctx, combat, player, source) =>
@@ -213,8 +213,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "FLASH_OF_INSIGHT",
-            "灵光一闪：将一张其他角色的随机技能卡加入手牌，这张牌在本回合可以免费打出",
-            "Flash of Insight: Add a random Skill from another character to your hand. It is free to play this turn.",
+            "灵光一闪：将 1 张其他角色的随机技能牌加入手牌，本回合免费打出",
+            "Flash of Insight: Add a random Skill from another character to your hand; it costs 0 this turn",
             1.0f,
             async (_, combat, player, _) =>
             {
@@ -227,8 +227,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "STROKE_OF_GENIUS",
-            "灵机一动：将一张其他角色的随机攻击卡加入手牌，这张牌在本回合可以免费打出",
-            "Stroke of Genius: Add a random Attack from another character to your hand. It is free to play this turn.",
+            "灵机一动：将 1 张其他角色的随机攻击牌加入手牌，本回合免费打出",
+            "Stroke of Genius: Add a random Attack from another character to your hand; it costs 0 this turn",
             1.0f,
             async (_, combat, player, _) =>
             {
@@ -241,7 +241,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "EXCAVATE",
-            "挖掘：随机获得一个只在本场战斗生效的遗物",
+            "挖掘：获得 1 件仅在本场战斗生效的随机遗物",
             "Excavate: Gain a random relic for this combat only",
             0.2f,
             async (_, _, player, _) =>
@@ -392,7 +392,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "SUMMON_UNDEAD",
-            "召唤亡灵：召唤6",
+            "召唤亡灵：召唤 6",
             "Summon Undead: Summon 6",
             0.6f,
             async (ctx, _, player, source) =>
@@ -496,8 +496,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "TWIN_SPARK",
-            "孪生火花：获得 1 层超魔法：孪生",
-            "Twin Spark: Gain 1 Metamagic: Twinned",
+            "孪生火花：获得 1 层「超魔法：孪生」",
+            "Twin Spark: Gain 1 Twinned Metamagic",
             0.6f,
             async (ctx, _, player, source) =>
             {
@@ -505,8 +505,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "QUICKEN_SPARK",
-            "瞬发火花：获得 1 层超魔法：瞬发",
-            "Quicken Spark: Gain 1 Metamagic: Quickened",
+            "瞬发火花：获得 1 层「超魔法：瞬发」",
+            "Quicken Spark: Gain 1 Quickened Metamagic",
             0.7f,
             async (ctx, _, player, source) =>
             {
@@ -514,8 +514,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "DISTANT_SPARK",
-            "远程火花：获得 1 层超魔法：远程",
-            "Distant Spark: Gain 1 Metamagic: Distant",
+            "远程火花：获得 1 层「超魔法：远程」",
+            "Distant Spark: Gain 1 Distant Metamagic",
             0.8f,
             async (ctx, _, player, source) =>
             {
@@ -523,7 +523,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "FORTUNE_BLESSING",
-            "幸运眷顾：获得 1 层幸运",
+            "幸运眷顾：获得 1 点幸运",
             "Fortune's Blessing: Gain 1 Luck",
             0.6f,
             async (ctx, _, player, source) =>
@@ -533,7 +533,7 @@ public static partial class WildMagicSurge
         new(
             "ENTROPIC_GIFT",
             "熵变馈赠：将 1 张随机拼接的「熵变牌」加入手牌",
-            "Entropic Gift: Add a random stitched Entropy card to your hand",
+            "Entropic Gift: Add a random Entropic Stitch to your hand",
             0.7f,
             async (_, combat, player, _) =>
             {
@@ -546,7 +546,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "ARCANE_BANE_CURSE",
-            "元素裂痕：本回合所有敌人从法术中受到的伤害提高 50%",
+            "元素裂痕：本回合所有敌人受到的法术伤害提高 50%",
             "Elemental Rift: ALL enemies take 50% more damage from Spells this turn",
             0.4f,
             async (ctx, combat, player, source) =>
@@ -602,7 +602,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "DOOM_OMEN",
-            "末日预兆：给予随机敌人 12 层灾厄",
+            "末日预兆：给予随机敌人 12 点灾厄",
             "Doom Omen: Apply 12 Doom to a random enemy",
             0.7f,
             async (ctx, combat, player, source) =>
@@ -616,7 +616,7 @@ public static partial class WildMagicSurge
         new(
             "WEAKEN_ALL",
             "群体衰弱：给予所有敌人 1 层虚弱与 1 层易伤",
-            "Mass Debilitate: Apply 1 Weak and 1 Vulnerable to ALL enemies",
+            "Mass Enfeeble: Apply 1 Weak and 1 Vulnerable to ALL enemies",
             0.7f,
             async (ctx, combat, player, source) =>
             {
@@ -633,7 +633,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "VIGOR_SURGE",
-            "活力迸发：获得 8 层活力",
+            "活力迸发：获得 8 点活力",
             "Vigor Surge: Gain 8 Vigor",
             0.5f,
             async (ctx, _, player, source) =>
@@ -642,7 +642,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "ECHO_CAST",
-            "魔力重影：下张牌额外打出 1 次",
+            "魔力重影：你的下一张牌额外打出 1 次",
             "Echo Cast: Your next card is played an extra time",
             0.4f,
             async (ctx, _, player, source) =>
@@ -651,8 +651,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "POTION_BREW",
-            "炼金奇迹：随机获得 1 瓶战斗药水",
-            "Alchemy Miracle: Obtain a random combat potion",
+            "炼金奇迹：获得 1 瓶随机药水",
+            "Alchemy Miracle: Obtain a random potion",
             0.4f,
             async (_, _, player, _) =>
             {

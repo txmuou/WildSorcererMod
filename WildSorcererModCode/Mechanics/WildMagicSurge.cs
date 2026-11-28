@@ -156,7 +156,7 @@ public static partial class WildMagicSurge
         new(
             "CALAMITY_DOUBLE_DEBUFFS",
             "恶化：将随机敌人的负面效果翻倍",
-            "Escalation: Double all numerical debuffs on a random enemy",
+            "Escalation: Double all debuffs on a random enemy",
             1.0f,
             async (ctx, combat, player, source) =>
             {
@@ -186,8 +186,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_METEOR",
-            "天谴：下个回合开始时，所有敌人受到 30 点伤害",
-            "Skyfall: At the start of next turn, ALL enemies take 30 damage",
+            "天谴：下回合开始时，所有敌人受到 30 点伤害",
+            "Skyfall: At the start of your next turn, ALL enemies take 30 damage",
             1.0f,
             async (ctx, _, player, source) =>
             {
@@ -195,8 +195,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_PAIN_LINK",
-            "剧痛：这个回合，你每打出一张牌，该随机敌人就失去 5 点生命",
-            "Agony: Whenever you play a card this turn, a random enemy loses 5 HP",
+            "剧痛：随机选定 1 名敌人，本回合你每打出 1 张牌，其失去 5 点生命",
+            "Agony: Mark a random enemy — whenever you play a card this turn, it loses 5 HP",
             1.0f,
             async (ctx, combat, player, source) =>
             {
@@ -208,7 +208,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_SAP_STRENGTH",
-            "脱力：所有敌人减少 2 点力量",
+            "脱力：所有敌人失去 2 点力量",
             "Enfeeblement: ALL enemies lose 2 Strength",
             1.0f,
             async (ctx, combat, player, source) =>
@@ -275,8 +275,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_EXPOSED",
-            "命门：使 1 名随机敌人本回合受到的攻击伤害变为 1.5 倍",
-            "Vital Exposed: A random enemy takes 1.5x Attack damage this turn",
+            "命门：本回合随机敌人受到的攻击牌伤害提高 50%",
+            "Vital Exposed: A random enemy takes 50% more damage from Attacks this turn",
             1.0f,
             async (ctx, combat, player, source) =>
             {
@@ -288,8 +288,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_SHATTER",
-            "崩解：去除所有敌人的格挡值和人工制品，并造成 10 点伤害",
-            " Ward Shatter: Remove all Block and Artifact from ALL enemies, then deal 10 damage",
+            "崩解：移除所有敌人的格挡与人工制品，并造成 10 点伤害",
+            "Ward Shatter: Remove all Block and Artifact from ALL enemies, then deal 10 damage",
             1.0f,
             async (ctx, combat, player, _) =>
             {
@@ -360,7 +360,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "CALAMITY_SPELL_BANE",
-            "蚀骨：本回合所有敌人从法术中受到的伤害提高 50%",
+            "蚀骨：本回合所有敌人受到的法术伤害提高 50%",
             "Arcane Rupture: ALL enemies take 50% more damage from Spells this turn",
             1.0f,
             async (ctx, combat, player, source) =>
@@ -1122,7 +1122,7 @@ public static partial class WildMagicSurge
 
         var sourceText = pendingParts.Count > 0
             ? (isZhs
-                ? $"{sourcePart}  |  后续待结算：{string.Join("、", pendingParts)}"
+                ? $"{sourcePart}  |  待触发：{string.Join("、", pendingParts)}"
                 : $"{sourcePart}  |  Pending: {string.Join(", ", pendingParts)}")
             : sourcePart;
 
@@ -1173,7 +1173,7 @@ public static partial class WildMagicSurge
             Text = canReroll
                 ? (isZhs ? "选择直接触发当前效果，或消耗重掷次数重新抽取。" : "Confirm this effect or spend a reroll to roll again.")
                 : (isCalamity
-                    ? (isZhs ? "灾难已锁定敌方！点击确认降下灾厄。" : "Calamity locked onto enemies! Click Confirm to unleash.")
+                    ? (isZhs ? "灾难已锁定敌方！点击确认降下灾难。" : "Calamity locked onto enemies! Click Confirm to unleash.")
                     : (isZhs ? "狂野魔法浪涌已触发！点击确认使效果生效。" : "Wild Magic Surge triggered! Click Confirm to apply the effect.")),
             HorizontalAlignment = HorizontalAlignment.Center
         };
@@ -1214,7 +1214,7 @@ public static partial class WildMagicSurge
             if (rerollBtn != null)
             {
                 rerollBtn.Text = isZhs
-                    ? $"重掷 (剩余 {remainingRerolls} 次)"
+                    ? $"重掷（剩余 {remainingRerolls} 次）"
                     : $"Reroll ({remainingRerolls} left)";
                 rerollBtn.Disabled = remainingRerolls <= 0;
             }

@@ -26,7 +26,11 @@ namespace WildSorcererMod.WildSorcererModCode.Debug;
 /// </summary>
 public static class WildSorcererDebugPanel
 {
+#if DEBUG
     public static bool Enabled = true;
+#else
+    public static bool Enabled = false;
+#endif
 
     private static CanvasLayer? _layer;
     private static PanelContainer? _panel;

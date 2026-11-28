@@ -39,8 +39,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "RAMPAGE",
-            "暴走：抽牌直到抽到一张非攻击牌，如果抽到了攻击牌则自动打出。",
-            "Rampage: Draw cards until you draw a non-Attack card. Auto-play each Attack drawn.",
+            "暴走：持续抽牌直到抽到非攻击牌，途中抽到的攻击牌会自动打出",
+            "Rampage: Draw cards until you draw a non-Attack card, auto-playing each Attack drawn",
             0.2f,
             async (ctx, combat, player, _) =>
             {
@@ -103,7 +103,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "CHAOS_EXCHANGE",
-            "混沌置换：弃置所有手牌，然后抽取等量的牌",
+            "混沌置换：丢弃所有手牌，然后抽等量的牌",
             "Chaos Exchange: Discard your hand, then draw that many cards",
             0.9f,
             async (ctx, combat, player, _) =>
@@ -170,7 +170,7 @@ public static partial class WildMagicSurge
     private static SurgeEntry CreateEnemySpeechSurge(string id, float weight, string lineZhs, string lineEng) =>
         new(
             id,
-            "你尴尬地脚趾扣地！",
+            "你尴尬地脚趾抠地！",
             "You curl your toes in sheer awkwardness!",
             weight,
             (_, combat, player, _) =>
@@ -187,8 +187,8 @@ public static partial class WildMagicSurge
     [
         new(
             "SQUAWK",
-            "咔咔！：你觉得自己有开腔的欲望",
-            "Caw Caw!: You feel an overwhelming urge to squawk.",
+            "咔咔！：你突然有股大喊一声的冲动",
+            "Caw Caw!: You feel an overwhelming urge to squawk",
             1.0f,
             (_, _, player, _) =>
             {
@@ -198,8 +198,8 @@ public static partial class WildMagicSurge
             }),
         new(
             "BIASED_COGNITION",
-            "获得4点集中，你的回合结束时减少1点集中",
-            "Gain 4 Focus. At the start of your turn, lose 1 Focus.",
+            "偏差认知：获得 4 点集中。在你的回合开始时，失去 1 点集中",
+            "Biased Cognition: Gain 4 Focus. At the start of your turn, lose 1 Focus",
             0.8f,
             async (ctx, _, player, source) =>
             {
@@ -208,7 +208,7 @@ public static partial class WildMagicSurge
             }),
         new(
             "BLUE_SKIN",
-            "你的皮肤在魔力闪烁下暂时变成了蓝色！",
+            "你的皮肤在魔力闪烁下变成了蓝色！",
             "Your skin turns blue in a flash of wild magic!",
             1.0f,
             (_, _, player, _) =>
@@ -232,14 +232,14 @@ public static partial class WildMagicSurge
                 return Task.CompletedTask;
             }),
         CreateEnemySpeechSurge("SPEECH_1", 1.0f, "天上天下，唯我独尊！", "Throughout Heaven and Earth, I alone am the honored one!"),
-        CreateEnemySpeechSurge("SPEECH_2", 1.0f, "注意，时间并没有暂停", "Note: time has NOT stopped."),
-        CreateEnemySpeechSurge("SPEECH_3", 1.0f, "安8分钱", "Eight cents!"),
-        CreateEnemySpeechSurge("SPEECH_4", 1.0f, "过家家就到此为止了", "Playtime is over."),
-        CreateEnemySpeechSurge("SPEECH_5", 1.0f, "你的痛苦很美味", "Your suffering is delicious."),
-        CreateEnemySpeechSurge("SPEECH_6", 1.0f, "真是无趣，下一秒我就会忘记你吧", "How dull. I'll forget you by the next second."),
-        CreateEnemySpeechSurge("SPEECH_7", 1.0f, "我的拳头想喝血了", "My fists thirst for blood."),
-        CreateEnemySpeechSurge("SPEECH_8", 1.0f, "你触碰了我的逆鳞", "You have touched my reverse scale."),
-        CreateEnemySpeechSurge("SPEECH_9", 0.6f, "呀嘞呀嘞，有是轻松的战斗~", "Yare yare, another effortless fight~"),
+        CreateEnemySpeechSurge("SPEECH_2", 1.0f, "注意，时间并没有暂停。", "Note: time has NOT stopped."),
+        CreateEnemySpeechSurge("SPEECH_3", 1.0f, "安8分钱", "*teleports behind you* Nothing personnel, kid."),
+        CreateEnemySpeechSurge("SPEECH_4", 1.0f, "过家家就到此为止了。", "Playtime is over."),
+        CreateEnemySpeechSurge("SPEECH_5", 1.0f, "你的痛苦很美味。", "Your suffering is delicious."),
+        CreateEnemySpeechSurge("SPEECH_6", 1.0f, "真是无趣，下一秒我就会忘记你吧。", "How dull. I'll forget you by the next second."),
+        CreateEnemySpeechSurge("SPEECH_7", 1.0f, "我的拳头想喝血了。", "My fists thirst for blood."),
+        CreateEnemySpeechSurge("SPEECH_8", 1.0f, "你触碰了我的逆鳞。", "You have touched my reverse scale."),
+        CreateEnemySpeechSurge("SPEECH_9", 0.6f, "呀嘞呀嘞，又是轻松的战斗~", "Yare yare, another effortless fight~"),
         CreateEnemySpeechSurge("SPEECH_10", 1.0f, "借过一下！", "Excuse me, coming through!")
     ];
 }

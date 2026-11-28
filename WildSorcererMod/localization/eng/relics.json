@@ -3,11 +3,11 @@
   "WILDSORCERERMOD-DICE_OF_FATE.description": "The first time you spend [gold]Spell Slots[/gold] each turn, trigger a [gold]Wild Magic Surge[/gold].",
   "WILDSORCERERMOD-DICE_OF_FATE.flavor": "A twenty-sided crystal never promises safety—only that fate will refuse to play fair.",
   "WILDSORCERERMOD-NATURAL_TWENTY.title": "Natural Twenty",
-  "WILDSORCERERMOD-NATURAL_TWENTY.description": "The first [blue]{TriggerLimit}[/blue] times you spend [gold]Spell Slots[/gold] each turn, trigger a guaranteed positive [gold]Wild Magic Surge[/gold]. Whenever you trigger a [gold]Wild Magic Surge[/gold], restore [blue]{SlotRecovery}[/blue] [gold]Spell Slot[/gold].",
+  "WILDSORCERERMOD-NATURAL_TWENTY.description": "The first [blue]{TriggerLimit}[/blue] times you spend [gold]Spell Slots[/gold] each turn, trigger a guaranteed positive [gold]Wild Magic Surge[/gold]. Whenever you trigger a [gold]Wild Magic Surge[/gold], recover [blue]{SlotRecovery}[/blue] [gold]Spell Slot[/gold]{SlotRecovery:plural:|s}.",
   "WILDSORCERERMOD-NATURAL_TWENTY.flavor": "A gold-inlaid twenty-sided crystal that always lands on its brightest face—this time, fate is entirely on your side.",
   "WILDSORCERERMOD-BIRTHRIGHT.title": "Birthright",
   "WILDSORCERERMOD-BIRTHRIGHT.description": "At the start of each combat, gain [blue]{Charisma}[/blue] [gold]Charisma[/gold].",
-  "WILDSORCERERMOD-BIRTHRIGHT.flavor": "A gold-trimmed tricorn hat. The moment you put it on, even the Weave cannot help but stare.",
+  "WILDSORCERERMOD-BIRTHRIGHT.flavor": "A gold-trimmed, deep-blue tricorn hat. The moment you put it on, even the Weave cannot help but stare.",
   "WILDSORCERERMOD-FOUR_LEAF_CLOVER.title": "Four-Leaf Clover",
   "WILDSORCERERMOD-FOUR_LEAF_CLOVER.description": "At the start of each combat, gain [blue]{Luck}[/blue] [gold]Luck[/gold].",
   "WILDSORCERERMOD-FOUR_LEAF_CLOVER.flavor": "One leaf for hope, one for faith, one for love—and the fourth so the dice always lean your way."
