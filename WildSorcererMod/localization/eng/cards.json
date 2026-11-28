@@ -176,5 +176,17 @@
   "WILDSORCERERMOD-METAMAGIC_QUICKENED_OPTION.title": "Quickened",
   "WILDSORCERERMOD-METAMAGIC_QUICKENED_OPTION.description": "This turn, your next {Charges:diff()} [gold]Spell[/gold]{Charges:plural:|s} cost 0 Energy (Spell Slot cost unchanged).",
   "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.title": "Distant",
-  "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.description": "This turn, your next {Charges:diff()} single-target damage [gold]Spell[/gold]{Charges:plural:|s} hit ALL enemies."
+  "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.description": "This turn, your next {Charges:diff()} single-target damage [gold]Spell[/gold]{Charges:plural:|s} hit ALL enemies.",
+  "WILDSORCERERMOD-FORBIDDEN_REAGENTS.title": "Forbidden Reagents",
+  "WILDSORCERERMOD-FORBIDDEN_REAGENTS.description": "Shuffle a [gold]Tarrasque Gizzard[/gold] into your draw pile.",
+  "WILDSORCERERMOD-TARRASQUE_GIZZARD.title": "Tarrasque Gizzard",
+  "WILDSORCERERMOD-TARRASQUE_GIZZARD.description": "Increase your max [gold]Spell Slots[/gold] by {MaxSlots:diff()} this combat and recover {Slots:diff()} [gold]Spell Slot[/gold]{Slots:plural:|s}.\nShuffle a [gold]Gold Dragon Pituitary[/gold] into your draw pile.",
+  "WILDSORCERERMOD-GOLD_DRAGON_PITUITARY.title": "Gold Dragon Pituitary",
+  "WILDSORCERERMOD-GOLD_DRAGON_PITUITARY.description": "Increase your max [gold]Spell Slots[/gold] by {MaxSlots:diff()} this combat and recover {Slots:diff()} [gold]Spell Slot[/gold]{Slots:plural:|s}.\nShuffle a [gold]Lich Blood[/gold] into your draw pile.",
+  "WILDSORCERERMOD-LICH_BLOOD.title": "Lich Blood",
+  "WILDSORCERERMOD-LICH_BLOOD.description": "Increase your max [gold]Spell Slots[/gold] by {MaxSlots:diff()} this combat and recover {Slots:diff()} [gold]Spell Slot[/gold]{Slots:plural:|s}.\nAdd a [gold]Karsus's Avatar[/gold] into your hand.",
+  "WILDSORCERERMOD-KARSUSS_AVATAR.title": "Karsus's Avatar",
+  "WILDSORCERERMOD-KARSUSS_AVATAR.description": "{Upgraded:cond:>0?[gold]Upgrade[/gold] ALL of your cards for the rest of combat.\n|}Gain {Energy:diff()} Energy, refill your [gold]Spell Slots[/gold], and draw cards until your hand is full.\nYour Attack cards deal triple damage this turn.\nDie at the end of this turn.",
+  "WILDSORCERERMOD-WEAVE_RIFT.title": "Weave Rift",
+  "WILDSORCERERMOD-WEAVE_RIFT.description": "When drawn, lose 1 [gold]Spell Slot[/gold]."
 }

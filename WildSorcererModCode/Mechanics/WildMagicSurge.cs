@@ -663,6 +663,11 @@ public static partial class WildMagicSurge
         return RollFromTable(SurgeTable, player, filterBySurgeRules: true);
     }
 
+    public static SurgeEntry RollRandomPositiveEntry(Player player)
+    {
+        return RollFromTable(PositiveSurges, player, filterBySurgeRules: true);
+    }
+
     public static SurgeEntry RollRandomCalamityEntry(Player player)
     {
         return RollFromTable(CalamityTable, player, filterBySurgeRules: false);
@@ -700,7 +705,8 @@ public static partial class WildMagicSurge
         Player Player,
         int BonusRerolls,
         AbstractModel? Source,
-        bool ForceCalamity = false);
+        bool ForceCalamity = false,
+        bool PositiveOnly = false);
 
     private static readonly Queue<PendingSurge> _pendingSurges = new();
     private static int _activeCardSeriesDepth;
@@ -777,13 +783,14 @@ public static partial class WildMagicSurge
         Player player,
         int count = 1,
         int bonusRerolls = 0,
-        AbstractModel? source = null)
+        AbstractModel? source = null,
+        bool positiveOnly = false)
     {
         if (count <= 0) return;
 
         for (var i = 0; i < count; i++)
         {
-            _pendingSurges.Enqueue(new PendingSurge(player, bonusRerolls, source, ForceCalamity: false));
+            _pendingSurges.Enqueue(new PendingSurge(player, bonusRerolls, source, ForceCalamity: false, PositiveOnly: positiveOnly));
         }
     }
 
@@ -812,9 +819,10 @@ public static partial class WildMagicSurge
         PlayerChoiceContext choiceContext,
         Player player,
         int bonusRerolls = 0,
-        AbstractModel? source = null)
+        AbstractModel? source = null,
+        bool positiveOnly = false)
     {
-        QueueWild(player, 1, bonusRerolls, source);
+        QueueWild(player, 1, bonusRerolls, source, positiveOnly);
         await FlushPendingIfReadyAsync(choiceContext);
     }
 
@@ -874,7 +882,8 @@ public static partial class WildMagicSurge
                     remainingInQueue: _pendingSurges.Count,
                     forceCalamity: next.ForceCalamity,
                     remainingWild: remainingWild,
-                    remainingCalamity: remainingCalamity);
+                    remainingCalamity: remainingCalamity,
+                    positiveOnly: next.PositiveOnly);
             }
         }
         finally
@@ -899,7 +908,8 @@ public static partial class WildMagicSurge
         int remainingInQueue = 0,
         bool forceCalamity = false,
         int remainingWild = 0,
-        int remainingCalamity = 0)
+        int remainingCalamity = 0,
+        bool positiveOnly = false)
     {
         var combatState = player.Creature.CombatState;
         if (!IsCombatActiveForSurge(player, combatState)) return null;
@@ -913,7 +923,9 @@ public static partial class WildMagicSurge
         var luckBonus = player.Creature.Powers.OfType<LuckPower>().FirstOrDefault()?.Amount ?? 0;
         var totalRerolls = Math.Max(0, rerolls) + Math.Max(0, luckBonus);
 
-        var currentEntry = isCalamity ? RollRandomCalamityEntry(player) : RollRandomEntry(player);
+        var currentEntry = isCalamity
+            ? RollRandomCalamityEntry(player)
+            : (positiveOnly ? RollRandomPositiveEntry(player) : RollRandomEntry(player));
         currentEntry = await ShowSurgePopupAsync(
             player,
             currentEntry,
@@ -923,7 +935,8 @@ public static partial class WildMagicSurge
             isCalamity,
             triggeredByWonder,
             remainingWild,
-            remainingCalamity);
+            remainingCalamity,
+            positiveOnly && !isCalamity);
 
         // 等待弹窗期间若战斗已经结束或进入结束流程，立刻终止不再执行浪涌效果
         if (!IsCombatActiveForSurge(player, combatState)) return null;
@@ -942,6 +955,22 @@ public static partial class WildMagicSurge
         }
 
         await currentEntry.Execute(safeContext, combatState!, player, source);
+
+        // 天命二十：每次触发狂野魔法浪涌时，回复 1 点环位
+        if (!forceCalamity && IsCombatActiveForSurge(player, combatState))
+        {
+            var naturalTwenty = player.Relics.OfType<Relics.NaturalTwenty>().FirstOrDefault();
+            if (naturalTwenty != null
+                && CustomResources<SpellSlotResource>.TryGet(player.PlayerCombatState, out var spellSlots))
+            {
+                var recovery = (int)naturalTwenty.DynamicVars["SlotRecovery"].BaseValue;
+                if (recovery > 0 && spellSlots.Amount < spellSlots.EffectiveMaxSlots)
+                {
+                    naturalTwenty.Flash();
+                    spellSlots.ModifyAmount(recovery);
+                }
+            }
+        }
 
         // 混乱之潮：结算完狂野魔法浪涌后再抽牌
         var bloodline = player.Creature.Powers.OfType<ChaosBloodlinePower>().FirstOrDefault();
@@ -992,7 +1021,8 @@ public static partial class WildMagicSurge
         bool isCalamity = false,
         bool triggeredByWonder = false,
         int remainingWild = 0,
-        int remainingCalamity = 0)
+        int remainingCalamity = 0,
+        bool positiveOnly = false)
     {
         var root = (Engine.GetMainLoop() as SceneTree)?.Root;
         if (root == null) return initialEntry;
@@ -1027,7 +1057,9 @@ public static partial class WildMagicSurge
         var panelStyle = new StyleBoxFlat
         {
             BgColor = isCalamity ? new Color("2a1018") : new Color("1b122b"),
-            BorderColor = isCalamity ? new Color("ff5c77") : new Color("b84dff"),
+            BorderColor = isCalamity
+                ? new Color("ff5c77")
+                : (positiveOnly ? new Color("ffd24d") : new Color("b84dff")),
             BorderWidthTop = 3,
             BorderWidthBottom = 3,
             BorderWidthLeft = 3,
@@ -1059,13 +1091,17 @@ public static partial class WildMagicSurge
             HorizontalAlignment = HorizontalAlignment.Center
         };
         titleLabel.AddThemeFontSizeOverride("font_size", 28);
-        titleLabel.AddThemeColorOverride("font_color", isCalamity ? new Color("ffb3c1") : new Color("e7b8ff"));
+        titleLabel.AddThemeColorOverride("font_color", isCalamity
+            ? new Color("ffb3c1")
+            : (positiveOnly ? new Color("ffe88a") : new Color("e7b8ff")));
         vbox.AddChild(titleLabel);
 
         var sourceName = GetSourceDisplayName(source);
         var tableBadge = isCalamity
             ? (isZhs ? "灾难 · 仅对敌方生效" : "Calamity · Enemies Only")
-            : (isZhs ? "狂野魔法浪涌" : "Wild Magic Surge");
+            : (positiveOnly
+                ? (isZhs ? "狂野魔法浪涌 · 必定正面" : "Wild Magic Surge · Positive Only")
+                : (isZhs ? "狂野魔法浪涌" : "Wild Magic Surge"));
         var sourcePart = string.IsNullOrWhiteSpace(sourceName)
             ? tableBadge
             : (isZhs ? $"来源：{sourceName}（{tableBadge}）" : $"Source: {sourceName} ({tableBadge})");
@@ -1191,7 +1227,9 @@ public static partial class WildMagicSurge
                 if (remainingRerolls <= 0) return;
 
                 remainingRerolls--;
-                currentEntry = isCalamity ? RollRandomCalamityEntry(player) : RollRandomEntry(player);
+                currentEntry = isCalamity
+                    ? RollRandomCalamityEntry(player)
+                    : (positiveOnly ? RollRandomPositiveEntry(player) : RollRandomEntry(player));
                 RefreshUi();
             };
         }

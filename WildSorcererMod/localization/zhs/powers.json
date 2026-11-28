@@ -133,5 +133,8 @@
   "WILDSORCERERMOD-CALAMITY_METEOR_POWER.smartDescription": "在你的下个回合开始时，对所有敌人造成 [blue]{Amount}[/blue] 点伤害。",
   "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.title": "命门",
   "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.description": "本回合受到来自攻击牌的伤害增加。",
-  "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.smartDescription": "本回合受到来自攻击牌的伤害增加 [blue]{Amount}%[/blue]。"
+  "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.smartDescription": "本回合受到来自攻击牌的伤害增加 [blue]{Amount}%[/blue]。",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.title": "卡尔萨斯登神",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.description": "本回合你的攻击牌造成 3 倍伤害。回合结束时死亡。",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.smartDescription": "本回合你的攻击牌造成 3 倍伤害。回合结束时死亡。"
 }

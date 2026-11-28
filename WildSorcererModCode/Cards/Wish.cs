@@ -15,7 +15,7 @@ namespace WildSorcererMod.WildSorcererModCode.Cards;
 
 /// <summary>
 /// 祈愿术（稀有技能）：3费 + 9环位，消耗。
-/// 从卡牌库（所有原版角色 + 狂野术士的卡牌，不含无色/状态/诅咒）中选择 1 张牌，
+/// 从卡牌库（所有原版角色 + 狂野术士的卡牌，不含无色/状态/诅咒以及祈愿术/奇迹于你）中选择 1 张牌，
 /// 将这张牌（升级版：其升级形态）打出 1 次然后将其消耗。
 /// 若触发了命运之骰的狂野魔法浪涌，会延迟至祈愿术全部结算完毕后再触发。
 /// </summary>
@@ -53,8 +53,9 @@ public sealed class Wish() : WildSorcererCard(
         {
             foreach (var card in pool.AllCards)
             {
+                if (card is Wish or WonderOfU) continue;
                 if (card.Type is CardType.Status or CardType.Curse or CardType.Quest) continue;
-                if (card.Rarity == CardRarity.Token) continue;
+                if (card.Rarity is not (CardRarity.Basic or CardRarity.Common or CardRarity.Uncommon or CardRarity.Rare)) continue;
                 if (card.MultiplayerConstraint == CardMultiplayerConstraint.MultiplayerOnly && !isMultiplayer) continue;
                 if (card.MultiplayerConstraint == CardMultiplayerConstraint.SingleplayerOnly && isMultiplayer) continue;
                 if (!isMultiplayer && card.TargetType is TargetType.AnyAlly or TargetType.AllAllies) continue;

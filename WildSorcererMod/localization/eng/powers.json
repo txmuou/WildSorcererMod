@@ -133,5 +133,8 @@
   "WILDSORCERERMOD-CALAMITY_METEOR_POWER.smartDescription": "At the start of your next turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
   "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.title": "Vital Exposed",
   "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.description": "Takes increased damage from Attack cards this turn.",
-  "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.smartDescription": "Takes [blue]{Amount}%[/blue] more damage from Attack cards this turn."
+  "WILDSORCERERMOD-CALAMITY_EXPOSED_POWER.smartDescription": "Takes [blue]{Amount}%[/blue] more damage from Attack cards this turn.",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.title": "Karsus's Avatar",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.description": "Your Attack cards deal triple damage this turn. Die at the end of your turn.",
+  "WILDSORCERERMOD-KARSUS_DIVINITY_POWER.smartDescription": "Your Attack cards deal triple damage this turn. Die at the end of your turn."
 }

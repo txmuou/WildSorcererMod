@@ -6,9 +6,11 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using WildSorcererMod.WildSorcererModCode.Cards;
 using WildSorcererMod.WildSorcererModCode.Character;
@@ -27,11 +29,16 @@ public static class WildSorcererDebugPanel
     public static bool Enabled = true;
 
     private static CanvasLayer? _layer;
+    private static PanelContainer? _panel;
+    private static bool _isDragging;
+    private static Vector2 _dragOffset;
     private static LineEdit? _searchBox;
     private static CheckBox? _upgradeCheck;
     private static VBoxContainer? _cardListContainer;
     private static Label? _statusLabel;
     private static CardRarity? _rarityFilter;
+    private static OptionButton? _eventSelector;
+    private static List<EventModel> _modEvents = [];
 
     public static void Toggle()
     {
@@ -47,9 +54,39 @@ public static class WildSorcererDebugPanel
         _layer.Visible = !_layer.Visible;
         if (_layer.Visible)
         {
+            _isDragging = false;
+            ClampPanelToViewport();
+            RefreshEventList();
             RefreshCardList();
             UpdateStatus("就绪（点击面板外可正常打牌）");
         }
+        else
+        {
+            _isDragging = false;
+        }
+    }
+
+    private static Vector2 GetViewportSize()
+    {
+        return (Engine.GetMainLoop() as SceneTree)?.Root?.GetVisibleRect().Size ?? new Vector2(1920f, 1080f);
+    }
+
+    private static void ClampPanelToViewport()
+    {
+        if (_panel == null || !GodotObject.IsInstanceValid(_panel)) return;
+
+        var vpSize = GetViewportSize();
+        var maxW = Math.Max(320f, vpSize.X - 24f);
+        var maxH = Math.Max(300f, vpSize.Y - 24f);
+        var targetW = Math.Min(390f, maxW);
+        var targetH = Math.Clamp(_panel.Size.Y > 10f ? _panel.Size.Y : vpSize.Y - 64f, 360f, Math.Min(640f, maxH));
+        _panel.Size = new Vector2(targetW, targetH);
+
+        var maxX = Math.Max(0f, vpSize.X - _panel.Size.X);
+        var maxY = Math.Max(0f, vpSize.Y - _panel.Size.Y);
+        _panel.Position = new Vector2(
+            Math.Clamp(_panel.Position.X, 0f, maxX),
+            Math.Clamp(_panel.Position.Y, 0f, maxY));
     }
 
     private static void BuildUi()
@@ -63,16 +100,20 @@ public static class WildSorcererDebugPanel
             Visible = false
         };
 
-        // 停靠右侧，不拦截面板外区域的鼠标点击，方便边看边打牌
+        // 停靠右侧的可拖动悬浮窗，不拦截面板外区域的鼠标点击，方便边看边打牌
+        var vpSize = GetViewportSize();
+        var initHeight = Math.Clamp(vpSize.Y - 64f, 360f, Math.Min(640f, Math.Max(360f, vpSize.Y - 24f)));
+        var initWidth = Math.Min(390f, Math.Max(320f, vpSize.X - 24f));
         var panel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(390f, 0f)
+            CustomMinimumSize = new Vector2(320f, 300f),
+            Size = new Vector2(initWidth, initHeight),
+            Position = new Vector2(
+                Math.Max(12f, vpSize.X - initWidth - 16f),
+                Math.Max(12f, (vpSize.Y - initHeight) * 0.5f)),
+            ClipContents = true
         };
-        panel.SetAnchorsPreset(Control.LayoutPreset.RightWide);
-        panel.OffsetLeft = -406f;
-        panel.OffsetRight = -14f;
-        panel.OffsetTop = 28f;
-        panel.OffsetBottom = -28f;
+        _panel = panel;
 
         panel.AddThemeStyleboxOverride("panel", new StyleBoxFlat
         {
@@ -97,18 +138,48 @@ public static class WildSorcererDebugPanel
         rootVBox.AddThemeConstantOverride("separation", 8);
         panel.AddChild(rootVBox);
 
-        // 顶部标题栏
+        // 顶部标题栏（支持左键按住拖动窗口）
         var headerRow = new HBoxContainer();
         rootVBox.AddChild(headerRow);
 
+        var dragHandle = new PanelContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Stop,
+            MouseDefaultCursorShape = Control.CursorShape.Move
+        };
+        dragHandle.AddThemeStyleboxOverride("panel", new StyleBoxEmpty());
+        dragHandle.GuiInput += ev =>
+        {
+            if (ev is InputEventMouseButton { ButtonIndex: MouseButton.Left } mb)
+            {
+                if (mb.Pressed)
+                {
+                    _isDragging = true;
+                    _dragOffset = panel.GetGlobalMousePosition() - panel.Position;
+                }
+                else
+                {
+                    _isDragging = false;
+                }
+            }
+            else if (ev is InputEventMouseMotion && _isDragging)
+            {
+                panel.Position = panel.GetGlobalMousePosition() - _dragOffset;
+                ClampPanelToViewport();
+            }
+        };
+        headerRow.AddChild(dragHandle);
+
         var title = new Label
         {
-            Text = "狂野术士调试台 [F9]",
-            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
+            Text = "狂野术士调试台 [F9] (可拖动)",
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        title.AddThemeFontSizeOverride("font_size", 20);
+        title.AddThemeFontSizeOverride("font_size", 19);
         title.AddThemeColorOverride("font_color", new Color("e7b8ff"));
-        headerRow.AddChild(title);
+        dragHandle.AddChild(title);
 
         var closeBtn = new Button
         {
@@ -117,6 +188,7 @@ public static class WildSorcererDebugPanel
         };
         closeBtn.Pressed += () =>
         {
+            _isDragging = false;
             if (_layer != null && GodotObject.IsInstanceValid(_layer))
             {
                 _layer.Visible = false;
@@ -147,6 +219,28 @@ public static class WildSorcererDebugPanel
             ("回满血", () => RunSafeRunAsync(HealFullAsync)),
             ("秒杀全敌", () => RunSafeCombatAsync(KillAllEnemiesAsync))
         ]);
+
+        // 自定义事件跳转测试行
+        var eventRow = new HBoxContainer();
+        eventRow.AddThemeConstantOverride("separation", 6);
+        rootVBox.AddChild(eventRow);
+
+        _eventSelector = new OptionButton
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            CustomMinimumSize = new Vector2(0f, 32f)
+        };
+        _eventSelector.AddThemeFontSizeOverride("font_size", 13);
+        eventRow.AddChild(_eventSelector);
+
+        var jumpEventBtn = new Button
+        {
+            Text = "跳转事件",
+            CustomMinimumSize = new Vector2(92f, 32f)
+        };
+        jumpEventBtn.AddThemeFontSizeOverride("font_size", 14);
+        jumpEventBtn.Pressed += () => RunSafeRunAsync(JumpToSelectedEventAsync);
+        eventRow.AddChild(jumpEventBtn);
 
         // 分隔线
         rootVBox.AddChild(new HSeparator());
@@ -205,6 +299,7 @@ public static class WildSorcererDebugPanel
         // 卡牌滚动列表
         var scroll = new ScrollContainer
         {
+            CustomMinimumSize = new Vector2(0f, 120f),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
         };
@@ -273,8 +368,19 @@ public static class WildSorcererDebugPanel
         }
 
         var query = (_searchBox?.Text ?? string.Empty).Trim();
+        CardModel[] extraKarsusCards =
+        [
+            ModelDb.Card<Cards.ForbiddenReagents>(),
+            ModelDb.Card<Cards.TarrasqueGizzard>(),
+            ModelDb.Card<Cards.GoldDragonPituitary>(),
+            ModelDb.Card<Cards.LichBlood>(),
+            ModelDb.Card<Cards.KarsussAvatar>(),
+            ModelDb.Card<Cards.WeaveRift>()
+        ];
+
         var cards = pool.AllCards
             .Where(c => c.Rarity != CardRarity.Token)
+            .Concat(_rarityFilter.HasValue ? Enumerable.Empty<CardModel>() : extraKarsusCards)
             .Where(c => !_rarityFilter.HasValue || c.Rarity == _rarityFilter.Value)
             .Where(c => string.IsNullOrEmpty(query)
                 || c.Title.Contains(query, StringComparison.OrdinalIgnoreCase)
@@ -595,6 +701,66 @@ public static class WildSorcererDebugPanel
 
         await CardPileCmd.Add(card, PileType.Deck);
         UpdateStatus($"已加入牌组：{card.Title}");
+    }
+
+    private static void RefreshEventList()
+    {
+        if (_eventSelector == null || !GodotObject.IsInstanceValid(_eventSelector)) return;
+
+        _eventSelector.Clear();
+        try
+        {
+            _modEvents = ModelDb.AllEvents
+                .Where(e => e.GetType().Assembly == typeof(WildSorcerer).Assembly)
+                .OrderBy(e => e.Id.Entry, StringComparer.Ordinal)
+                .ToList();
+        }
+        catch
+        {
+            _modEvents = [];
+        }
+
+        if (_modEvents.Count == 0)
+        {
+            _eventSelector.AddItem("无自定义事件");
+            _eventSelector.SetItemDisabled(0, true);
+            return;
+        }
+
+        foreach (var ev in _modEvents)
+        {
+            string title;
+            try
+            {
+                title = ev.Title.GetFormattedText();
+            }
+            catch
+            {
+                title = ev.Id.Entry;
+            }
+            _eventSelector.AddItem($"{title} ({ev.Id.Entry})");
+        }
+    }
+
+    private static async Task JumpToSelectedEventAsync(RunState _, Player player)
+    {
+        if (_eventSelector == null || _eventSelector.Selected < 0 || _eventSelector.Selected >= _modEvents.Count)
+        {
+            UpdateStatus("当前没有可跳转的自定义事件");
+            return;
+        }
+
+        var eventModel = _modEvents[_eventSelector.Selected];
+        var mapPointType = eventModel is AncientEventModel ? MapPointType.Ancient : MapPointType.Unknown;
+
+        _isDragging = false;
+        if (_layer != null && GodotObject.IsInstanceValid(_layer))
+        {
+            _layer.Visible = false;
+        }
+
+        await RunManager.Instance.EnterRoomDebug(RoomType.Event, mapPointType, eventModel, showTransition: false);
+        UpdateStatus($"已跳转至事件：{eventModel.Title.GetFormattedText()}");
     }
 }
 

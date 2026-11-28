@@ -1,0 +1,13 @@
+{
+  "WILDSORCERERMOD-BLEEDING_STONE.title": "渗血的巨石",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.description": "穿行于死寂的荒原之际，你步入了一座残破的[purple]远古遗迹[/purple]。断壁残垣中央矗立着一块通体猩红的[red]巨石[/red]，仿佛在无声地向苍穹控诉着什么。\n\n你缓步走近，却骇然发现滚烫的[red]鲜血[/red]正源源不断地从石缝中渗出、流淌，历经万载却从未干涸。\n\n刹那间，一段早已被魔网抹去的[gold]禁忌秘史[/gold]涌入你的脑海——你终于意识到了它的真身。",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.ETERNAL_FORBIDDEN.title": "永恒禁忌",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.ETERNAL_FORBIDDEN.description": "被诅咒：[red]魔网裂痕[/red]。获得[gold]禁忌材料[/gold]。",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.COLLECT_FRAGMENTS.title": "收集残片",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.COLLECT_FRAGMENTS.description": "随机获得 1 张[gold]稀有[/gold]牌。",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.UPHOLD_BAN.title": "恪守戒律",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.INITIAL.options.UPHOLD_BAN.description": "[green]移除[/green] 1 张牌。",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.ETERNAL_FORBIDDEN.description": "你伸手触碰了那道[purple]禁忌[/purple]——这是任何施法者都[red]不可饶恕的愚行[/red]。\n\n刹那间，一股冰冷的裂痛贯穿了你的灵魂深处，仿佛至高意志已向你降下了永恒的[red]惩戒[/red]；可你的唇角却仍止不住地上扬窃喜。\n\n毕竟，面对触碰[gold]神座[/gold]的诱惑，又有谁能真正拒绝呢？",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.COLLECT_FRAGMENTS.description": "你俯身拾起散落在遗迹间的数枚[blue]奥术残片[/blue]——它们皆是那个辉煌而疯狂的[purple]远古魔法文明[/purple]遗落世间的稀世造物。\n\n然而，巨石上那双无形的视线仿佛始终凝视着你的脊背。心头愈发[red]惴惴不安[/red]的你不敢久留，收好战利品便匆匆离开了这片不祥之地。",
+  "WILDSORCERERMOD-BLEEDING_STONE.pages.UPHOLD_BAN.description": "你闭上双眼，决然拒绝了巨石低语中的[purple]致命诱惑[/purple]。\n\n迈出遗迹的那一刻，笼罩心头的阴霾骤然散去，你由衷地感到一阵发自心底的[green]庆幸[/green]。"
+}

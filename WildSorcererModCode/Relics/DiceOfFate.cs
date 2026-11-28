@@ -22,6 +22,8 @@ public sealed class DiceOfFate : WildSorcererRelic, IAfterSpendResource<SpellSlo
 
     public override RelicRarity Rarity => RelicRarity.Starter;
 
+    public override RelicModel GetUpgradeReplacement() => ModelDb.Relic<NaturalTwenty>();
+
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         new HoverTip(

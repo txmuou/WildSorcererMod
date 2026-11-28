@@ -37,17 +37,29 @@ public sealed class MelfsMinuteMeteors() : WildSorcererCard(
     {
         if (cardPlay.Target == null) return;
 
-        var x = CustomResources<SpellSlotResource>.AmountSpent(cardPlay);
-        if (x <= 0 && SpellSlotCost is { CostsX: true, CapturedXValue: > 0 })
+        var amountSpent = CustomResources<SpellSlotResource>.AmountSpent(cardPlay);
+        var capturedX = SpellSlotCost?.CapturedXValue ?? -1;
+        var x = amountSpent > 0
+            ? amountSpent
+            : (SpellSlotCost is { CostsX: true, CapturedXValue: > 0 } ? SpellSlotCost.CapturedXValue : 0);
+
+        if (x <= 0)
         {
-            x = SpellSlotCost.CapturedXValue;
+            MainFile.Logger.Info(
+                $"[MelfsMinuteMeteors] Skipped attack: amountSpent={amountSpent}, capturedX={capturedX}, x={x}");
+            return;
         }
 
-        if (x <= 0) return;
-
         var hits = x <= 4 ? x : 4 + (x - 4) * 2;
-        await CommonActions.CardAttack(this, cardPlay, hitCount: hits, vfx: "vfx/vfx_attack_slash")
+        var targetHpBefore = cardPlay.Target.CurrentHp;
+        var targetBlockBefore = cardPlay.Target.Block;
+        var slotsRemaining = CustomResources<SpellSlotResource>.TryGet(Owner.PlayerCombatState, out var s) ? s.Amount : -1;
+
+        var attack = await CommonActions.CardAttack(this, cardPlay, hitCount: hits, vfx: "vfx/vfx_attack_slash")
             .Execute(choiceContext);
+
+        MainFile.Logger.Info(
+            $"[MelfsMinuteMeteors] amountSpent={amountSpent}, capturedX={capturedX}, x={x}, hits={hits}, slotsAfter={slotsRemaining}, target={cardPlay.Target.Name}, hp={targetHpBefore}->{cardPlay.Target.CurrentHp}, block={targetBlockBefore}->{cardPlay.Target.Block}, alive={cardPlay.Target.IsAlive}, resultRounds={attack.Results.Count()}");
     }
 
     protected override void OnUpgrade()

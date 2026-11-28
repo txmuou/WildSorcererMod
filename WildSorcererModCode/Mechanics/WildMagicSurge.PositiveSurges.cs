@@ -293,18 +293,18 @@ public static partial class WildMagicSurge
                 return Task.CompletedTask;
             }),
         new(
-            "WEAVE_EXPANSION",
-            "魔网扩容：本场战斗环位上限 +1，并回复 1 点环位",
-            "Weave Expansion: Gain +1 Max Spell Slot this combat and recover 1 Spell Slot",
-            0.4f,
+            "ARCANE_PLENITUDE",
+            "魔力充盈：环位回复至上限",
+            "Arcane Plenitude: Refill your Spell Slots to max",
+            0.3f,
             (_, _, player, _) =>
             {
                 if (CustomResources<SpellSlotResource>.TryGet(player.PlayerCombatState, out var slots))
                 {
-                    slots.AddBonusMaxSlots(1);
-                    if (slots.Amount < slots.EffectiveMaxSlots)
+                    var missing = slots.EffectiveMaxSlots - slots.Amount;
+                    if (missing > 0)
                     {
-                        slots.ModifyAmount(1);
+                        slots.ModifyAmount(missing);
                     }
                 }
                 return Task.CompletedTask;

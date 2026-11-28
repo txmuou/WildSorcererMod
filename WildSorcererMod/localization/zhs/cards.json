@@ -176,5 +176,17 @@
   "WILDSORCERERMOD-METAMAGIC_QUICKENED_OPTION.title": "瞬发",
   "WILDSORCERERMOD-METAMAGIC_QUICKENED_OPTION.description": "本回合下{Charges:diff()}张[gold]法术[/gold]能量消耗变为 0（环位消耗不变）。",
   "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.title": "远程",
-  "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.description": "本回合下{Charges:diff()}张单体伤害[gold]法术[/gold]变为全体伤害。"
+  "WILDSORCERERMOD-METAMAGIC_DISTANT_OPTION.description": "本回合下{Charges:diff()}张单体伤害[gold]法术[/gold]变为全体伤害。",
+  "WILDSORCERERMOD-FORBIDDEN_REAGENTS.title": "禁忌材料",
+  "WILDSORCERERMOD-FORBIDDEN_REAGENTS.description": "在你的抽牌堆中放入一张[gold]泰拉斯奎砂囊[/gold]。",
+  "WILDSORCERERMOD-TARRASQUE_GIZZARD.title": "泰拉斯奎砂囊",
+  "WILDSORCERERMOD-TARRASQUE_GIZZARD.description": "本场战斗[gold]环位[/gold]上限 +{MaxSlots:diff()}，回复{Slots:diff()}点[gold]环位[/gold]。\n在你的抽牌堆中放入一张[gold]金龙脑垂体[/gold]。",
+  "WILDSORCERERMOD-GOLD_DRAGON_PITUITARY.title": "金龙脑垂体",
+  "WILDSORCERERMOD-GOLD_DRAGON_PITUITARY.description": "本场战斗[gold]环位[/gold]上限 +{MaxSlots:diff()}，回复{Slots:diff()}点[gold]环位[/gold]。\n在你的抽牌堆中放入一张[gold]巫妖之血[/gold]。",
+  "WILDSORCERERMOD-LICH_BLOOD.title": "巫妖之血",
+  "WILDSORCERERMOD-LICH_BLOOD.description": "本场战斗[gold]环位[/gold]上限 +{MaxSlots:diff()}，回复{Slots:diff()}点[gold]环位[/gold]。\n将一张[gold]卡尔萨斯登神术[/gold]加入你的手牌。",
+  "WILDSORCERERMOD-KARSUSS_AVATAR.title": "卡尔萨斯登神术",
+  "WILDSORCERERMOD-KARSUSS_AVATAR.description": "{Upgraded:cond:>0?在本场战斗中[gold]升级[/gold]你的所有牌。\n|}获得{Energy:diff()}点能量，回满[gold]环位[/gold]，抽牌直到手牌上限。\n本回合你的攻击牌造成 3 倍伤害。\n回合结束时死亡。",
+  "WILDSORCERERMOD-WEAVE_RIFT.title": "魔网裂痕",
+  "WILDSORCERERMOD-WEAVE_RIFT.description": "抽到这张牌时，失去 1 点[gold]环位[/gold]。"
 }
